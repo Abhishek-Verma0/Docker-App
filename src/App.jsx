@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
-function App() {
+function App) {
   const [tasks, setTasks] = useState(() => {
     const saved = localStorage.getItem('tasks');
     return saved ? JSON.parse(saved) : [];
-  });
+  }
   
   const [inputText, setInputText] = useState('');
   const [inputDeadline, setInputDeadline] = useState('');
@@ -16,7 +16,7 @@ function App() {
 
   const addTask = (e) => {
     e.preventDefault();
-    if (!inputText.trim()) return;
+    if (!inputText.tri() return;
 
     const newTask = {
       id: Date.now().toString(),
@@ -48,7 +48,7 @@ function App() {
     return dlParsed < today;
   };
 
-  const pendingTasks = [...tasks].filter(t => !t.isCompleted).sort((a, b) => {
+  const pendingTasks = [..tasks].filter(t => !t.isCompleted).sort((a, b) => {
     if (a.deadline && b.deadline) return new Date(a.deadline) - new Date(b.deadline);
     if (a.deadline) return -1;
     if (b.deadline) return 1;
